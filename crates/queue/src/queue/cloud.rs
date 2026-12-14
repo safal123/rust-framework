@@ -24,7 +24,7 @@ pub(crate) struct CloudDriver {
 impl CloudDriver {
     pub(crate) async fn connect(config: &CloudQueue) -> Result<Self> {
         Ok(Self {
-            sqs: SqsDriver(Arc::new(Sqs::connect(&config.connection).await)),
+            sqs: SqsDriver(Arc::new(Sqs::connect_to_cloud(&config.connection).await)),
             agent: config.agent.as_deref().map(Agent::new).transpose()?.map(Arc::new),
             events: Arc::new(Events::new(&config.events)),
         })
